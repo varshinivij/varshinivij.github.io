@@ -1,9 +1,9 @@
 const EXPERIENCES = [
   {
-    role: "Incoming Software Development Intern",
+    role: "Software Development Intern",
     company: "Amazon",
     url: "https://www.amazon.com/",
-    date: "2026",
+    date: "Sep — Dec 2025",
     desc: "",
     tags: "",
   },

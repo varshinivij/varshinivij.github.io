@@ -20,7 +20,7 @@ export default function About() {
           </li>
           <li>
             <strong><img src="/assets/aws-logo.svg" alt="AWS" className="highlight-logo" /></strong>
-            <span>Incoming SDE Intern</span>
+            <span>Prev. SDE Intern</span>
           </li>
           <li>
             <strong>US Patent</strong>
