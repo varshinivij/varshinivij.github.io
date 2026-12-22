@@ -23,8 +23,8 @@ export default function About() {
             <span>Members led as President, UCI Robotics</span>
           </li>
           <li>
-            <strong>4</strong>
-            <span>AI research publications</span>
+            <strong><img src="/assets/aws-logo.svg" alt="AWS" className="highlight-logo" /></strong>
+            <span>Prev. Software Engineer Intern</span>
           </li>
           <li>
             <strong>US Patent</strong>

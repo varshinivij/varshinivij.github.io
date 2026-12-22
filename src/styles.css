@@ -206,6 +206,13 @@ section {
   color: var(--text-secondary);
   font-size: 0.82rem;
 }
+.highlight-logo {
+  display: inline-block;
+  height: 1.5rem;
+  width: auto;
+  vertical-align: middle;
+  opacity: 0.9;
+}
 
 .hero-links {
   display: flex;
