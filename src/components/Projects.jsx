@@ -9,8 +9,8 @@ const PROJECTS = [
   },
   {
     title: "PCOSitive AI Assistant",
-    href: "https://pcos-positive-app.vercel.app/",
-    desc: "AI-powered health assistant with collaborative filtering recommendations and sentiment analysis.",
+    href: "https://pcositive-buddy.com/",
+    desc: "AI-powered menstrual health companion for women with PCOS.",
     tags: "React · Flask · PyTorch · BERT · SVD++",
   },
   {
