@@ -54,7 +54,7 @@ export default function InnovationDiagram() {
         const to = nodes.filter(n => n.layer === li + 1);
         for (const a of from) {
           for (const b of to) {
-            edges.push({ a, b, opacity: 0.06 + Math.random() * 0.08 });
+            edges.push({ a, b, opacity: 0.03 + Math.random() * 0.04 });
           }
         }
       }
@@ -63,8 +63,8 @@ export default function InnovationDiagram() {
     function spawnPulse() {
       if (edges.length === 0) return;
       const edge = edges[Math.floor(Math.random() * edges.length)];
-      const speed = 0.004 + Math.random() * 0.006;
-      const brightness = 0.5 + Math.random() * 0.5;
+      const speed = 0.003 + Math.random() * 0.004;
+      const brightness = 0.25 + Math.random() * 0.3;
       pulses.push({ edge, t: 0, speed, brightness, trail: [] });
     }
 
@@ -96,8 +96,8 @@ export default function InnovationDiagram() {
         ctx.stroke();
       }
 
-      // Spawn pulses
-      if (Math.random() < 0.08) spawnPulse();
+      // Spawn pulses — infrequent
+      if (Math.random() < 0.03) spawnPulse();
 
       // Update + draw pulses
       for (let i = pulses.length - 1; i >= 0; i--) {
@@ -115,7 +115,7 @@ export default function InnovationDiagram() {
         // Draw trail
         for (let j = 0; j < p.trail.length; j++) {
           const tp = p.trail[j];
-          const alpha = (j / p.trail.length) * tp.opacity * 0.6;
+          const alpha = (j / p.trail.length) * tp.opacity * 0.3;
           ctx.beginPath();
           ctx.arc(tp.x, tp.y, 1.5, 0, Math.PI * 2);
           ctx.fillStyle = `rgba(255,255,255,${alpha})`;
@@ -123,22 +123,22 @@ export default function InnovationDiagram() {
         }
 
         // Pulse head glow
-        const glowR = 8 + p.brightness * 6;
+        const glowR = 6 + p.brightness * 4;
         const gradient = ctx.createRadialGradient(x, y, 0, x, y, glowR);
-        gradient.addColorStop(0, `rgba(255,255,255,${p.brightness * 0.7})`);
-        gradient.addColorStop(0.5, `rgba(255,255,255,${p.brightness * 0.15})`);
+        gradient.addColorStop(0, `rgba(255,255,255,${p.brightness * 0.4})`);
+        gradient.addColorStop(0.5, `rgba(255,255,255,${p.brightness * 0.08})`);
         gradient.addColorStop(1, "rgba(255,255,255,0)");
         ctx.beginPath();
         ctx.arc(x, y, glowR, 0, Math.PI * 2);
         ctx.fillStyle = gradient;
         ctx.fill();
 
-        // Spawn particles at pulse head
-        if (Math.random() < 0.3) spawnParticle(x, y);
+        // Spawn particles at pulse head — rare
+        if (Math.random() < 0.1) spawnParticle(x, y);
 
         if (p.t >= 1) {
-          // Burst particles at destination node
-          for (let k = 0; k < 4; k++) spawnParticle(b.x, b.y);
+          // Small burst at destination
+          for (let k = 0; k < 2; k++) spawnParticle(b.x, b.y);
           pulses.splice(i, 1);
         }
       }
@@ -152,19 +152,19 @@ export default function InnovationDiagram() {
         if (p.life <= 0) { particles.splice(i, 1); continue; }
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255,255,255,${p.life * 0.4})`;
+        ctx.fillStyle = `rgba(255,255,255,${p.life * 0.2})`;
         ctx.fill();
       }
 
       // Draw nodes
       for (const n of nodes) {
-        const breathe = 1 + 0.2 * Math.sin(time * 2 + n.phase);
+        const breathe = 1 + 0.12 * Math.sin(time * 1.5 + n.phase);
         const r = n.r * breathe;
 
         // Outer glow
         const glow = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, r * 5);
-        glow.addColorStop(0, `rgba(255,255,255,${0.12 * breathe})`);
-        glow.addColorStop(0.5, "rgba(255,255,255,0.02)");
+        glow.addColorStop(0, `rgba(255,255,255,${0.06 * breathe})`);
+        glow.addColorStop(0.5, "rgba(255,255,255,0.01)");
         glow.addColorStop(1, "rgba(255,255,255,0)");
         ctx.beginPath();
         ctx.arc(n.x, n.y, r * 5, 0, Math.PI * 2);
@@ -174,7 +174,7 @@ export default function InnovationDiagram() {
         // Core
         ctx.beginPath();
         ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255,255,255,${0.6 + 0.3 * breathe})`;
+        ctx.fillStyle = `rgba(255,255,255,${0.35 + 0.15 * breathe})`;
         ctx.fill();
       }
 
