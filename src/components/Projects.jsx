@@ -16,7 +16,7 @@ const PROJECTS = [
   {
     title: "Emergency Communication HUD System",
     href: null,
-    desc: "Two-way communication heads-up display for firefighters with GPS coordination and thermal imaging.",
+    desc: "Heads-up display system providing real-time hazard alerts to firefighters.",
     tags: "C/C++ · Python · OpenCV · GPS · Google Maps API",
   },
 ];
