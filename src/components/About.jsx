@@ -11,7 +11,7 @@ export default function About() {
           Hi, I'm <em>Varshini.</em>
         </h1>
         <p className="hero-intro fade-in fade-in-d1">
-          CS @ UC Irvine — building at the intersection of AI, systems, and biomedical research.
+          CS student at UC Irvine — engineer focused on AI/ML and backend.
         </p>
         <ul className="hero-highlights fade-in fade-in-d2">
           <li>
