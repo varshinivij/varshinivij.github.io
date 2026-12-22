@@ -1,43 +1,43 @@
 const EXPERIENCES = [
   {
-    role: "Computational Researcher",
-    company: "Stanford University School of Medicine",
+    role: "Incoming Software Development Intern",
+    company: "Amazon",
+    url: "https://www.amazon.com/",
+    date: "2026",
+    desc: "",
+    tags: "",
+  },
+  {
+    role: "Research Assistant",
+    company: "Qiu Labs @ Stanford Medicine",
     url: "https://med.stanford.edu/",
-    date: "Mar 2026 —",
-    desc: "Developing computational models for biomedical data analysis and clinical research.",
-    tags: "Python · PyTorch · Bioinformatics · HPC",
+    date: "Jan 2026 —",
+    desc: "Built PantheonClaw, a research platform across 7+ messaging channels. Scaled to 1000+ specialized research agents.",
+    tags: "Python · LangChain · Multi-threading · Daemon Processes",
   },
   {
-    role: "Software Engineer Intern",
-    company: "Amazon Web Services",
-    url: "https://aws.amazon.com/",
-    date: "Sep — Dec 2026",
-    desc: "Building scalable cloud infrastructure and internal tooling for AWS services.",
-    tags: "Java · AWS · Distributed Systems · CI/CD",
+    role: "Software Engineering Intern",
+    company: "OpenTechBio",
+    url: "https://github.com/OpenTechBio",
+    date: "Jun — Sep 2025",
+    desc: "Developed CLI platform with AI agents for bioinformatics workflows. 20% accuracy increase with RAG.",
+    tags: "Python · Docker · Singularity · BeautifulSoup · RAG",
   },
   {
-    role: "AI/ML Intern",
-    company: "AVEVA",
-    url: "https://www.aveva.com/",
-    date: "Jun — Sep 2026",
-    desc: "Developed machine learning pipelines for industrial process optimization.",
-    tags: "Python · TensorFlow · MLOps · Docker",
+    role: "Software Development Intern",
+    company: "Altios Inc.",
+    url: "https://www.altios.com/",
+    date: "Nov 2024 — Dec 2025",
+    desc: "Built internal search engine indexing 15K+ docs with 22ms query latency. Designed REST APIs serving 10+ clients.",
+    tags: "JavaScript · REST APIs · Webhooks · Inverted Index",
   },
   {
-    role: "Co-President / VP",
-    company: "Zotbotics Robotics Club at UCI",
+    role: "Co-President",
+    company: "Zotbotics",
     url: "https://zotbotics-uci.github.io/",
-    date: "Jan 2024 — May 2026",
-    desc: "Led 300+ member robotics org; organized workshops, competitions, and project teams.",
-    tags: "Leadership · Robotics · C++ · ROS",
-  },
-  {
-    role: "Undergraduate Research Assistant",
-    company: "UC Irvine Bio Sciences",
-    url: "https://bio.uci.edu/",
-    date: "May 2024 — May 2026",
-    desc: "Conducted computational biology research using ML for genomic and proteomic analysis.",
-    tags: "Python · R · Bioinformatics · ChromaDB",
+    date: "Sep 2023 —",
+    desc: "Scaled club from 20 to 200+ members. Enabling autonomous navigation of spider droids with LiDAR and RL.",
+    tags: "NVIDIA Jetson · LiDAR · PPO · DQN · C++",
   },
 ];
 
@@ -54,8 +54,8 @@ export default function Experience() {
               <span className="exp-company">
                 <a href={exp.url} target="_blank" rel="noopener noreferrer">{exp.company}</a>
               </span>
-              <p className="exp-desc">{exp.desc}</p>
-              <span className="exp-tags">{exp.tags}</span>
+              {exp.desc && <p className="exp-desc">{exp.desc}</p>}
+              {exp.tags && <span className="exp-tags">{exp.tags}</span>}
             </div>
           </div>
         ))}

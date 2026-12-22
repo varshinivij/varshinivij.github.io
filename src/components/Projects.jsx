@@ -1,9 +1,27 @@
 const PROJECTS = [
   {
+    title: "SOVA — Caltech HackTech 26 Winner",
+    href: null,
+    desc: "24/7 vitals monitoring system with multi-agent LangChain AI orchestration and anomaly detection.",
+    tags: "Python · PyTorch · LangChain · scikit-learn · Twilio",
+  },
+  {
     title: "PCOSitive AI Assistant",
     href: "https://pcos-positive-app.vercel.app/",
     desc: "$15K+ in funding. AI-powered health assistant using SVD++ recommendation and fine-tuned BERT sentiment analysis.",
     tags: "React · Flask · PyTorch · BERT · SVD++",
+  },
+  {
+    title: "VarLinux (icssh)",
+    href: null,
+    desc: "Linux-based interactive shell with process execution, signal handling, piping, and I/O redirection.",
+    tags: "C · Linux · fork · exec · pipes",
+  },
+  {
+    title: "Emergency Communication HUD System",
+    href: null,
+    desc: "Two-way communication heads-up display for firefighters, validated by 50+ firefighters. GPS + thermal imaging.",
+    tags: "C/C++ · Python · OpenCV · GPS · Google Maps API",
   },
   {
     title: "Communication System for Deaf Athletes",

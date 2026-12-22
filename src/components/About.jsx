@@ -19,12 +19,8 @@ export default function About() {
             <span>Technical competition wins</span>
           </li>
           <li>
-            <strong>300+</strong>
-            <span>Members led as President, UCI Robotics</span>
-          </li>
-          <li>
             <strong><img src="/assets/aws-logo.svg" alt="AWS" className="highlight-logo" /></strong>
-            <span>Prev. Software Engineer Intern</span>
+            <span>Incoming SDE Intern</span>
           </li>
           <li>
             <strong>US Patent</strong>
