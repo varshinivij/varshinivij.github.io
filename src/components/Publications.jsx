@@ -1,8 +1,10 @@
+import NeuralNetIcon from "./NeuralNetIcon.jsx";
+
 export default function Publications() {
   return (
     <>
       <section id="publications" className="publications-section reveal">
-        <h2 className="section-title">Publications</h2>
+        <h2 className="section-title"><NeuralNetIcon /> Publications</h2>
         <div className="proj-list">
           <div className="proj-item">
             <h3 className="proj-title">CARIBOU: Context-Aware Retrieval for Iterative Bioinformatics Optimization and Understanding</h3>
@@ -16,7 +18,7 @@ export default function Publications() {
       </section>
 
       <section className="publications-section reveal">
-        <h2 className="section-title">Patent</h2>
+        <h2 className="section-title"><NeuralNetIcon /> Patent</h2>
         <div className="proj-list">
           <div className="proj-item">
             <h3 className="proj-title">

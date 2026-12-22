@@ -84,6 +84,17 @@ section {
   margin: 0 0 2rem;
   padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--hair);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Small neural net icon in section titles */
+.nn-icon {
+  width: 20px;
+  height: 17px;
+  color: var(--subtle);
+  flex-shrink: 0;
 }
 
 /* ===== Hero ===== */
@@ -100,7 +111,7 @@ section {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.45;
+  opacity: 0.7;
 }
 .nn-canvas {
   width: 100%;
@@ -361,30 +372,6 @@ section {
   padding-bottom: 4rem;
 }
 
-/* ===== Education ===== */
-.education-section {
-  padding-top: 5rem;
-  padding-bottom: 4rem;
-}
-.edu-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-}
-.edu-school {
-  font-weight: 600;
-  font-size: 0.95rem;
-}
-.edu-degree {
-  color: var(--text-secondary);
-  font-size: 0.88rem;
-}
-.edu-date {
-  font-family: var(--font-mono);
-  color: var(--subtle);
-  font-size: 0.72rem;
-  letter-spacing: 0.02em;
-}
 
 /* ===== Footer ===== */
 .site-footer {

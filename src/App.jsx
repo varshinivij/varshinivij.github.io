@@ -6,19 +6,6 @@ import Projects from './components/Projects.jsx';
 import Publications from './components/Publications.jsx';
 import Footer from './components/Footer.jsx';
 
-function Education() {
-  return (
-    <section className="education-section reveal">
-      <h2 className="section-title">Education</h2>
-      <div className="edu-item">
-        <span className="edu-school">University of California, Irvine</span>
-        <span className="edu-degree">BS Computer Science</span>
-        <span className="edu-date">2023 — 2027</span>
-      </div>
-    </section>
-  );
-}
-
 export default function App() {
   // Scroll-triggered reveal animations
   useEffect(() => {
@@ -44,7 +31,6 @@ export default function App() {
         <Experience />
         <Projects />
         <Publications />
-        <Education />
       </main>
       <Footer />
     </>

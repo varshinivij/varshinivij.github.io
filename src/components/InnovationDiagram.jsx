@@ -44,7 +44,7 @@ export default function InnovationDiagram() {
         const step = totalH / (count + 1);
         for (let ni = 0; ni < count; ni++) {
           const y = marginY + step * (ni + 1);
-          nodes.push({ x, y, layer: li, r: 3 + Math.random() * 1.5, phase: Math.random() * Math.PI * 2 });
+          nodes.push({ x, y, layer: li, r: 3.5 + Math.random() * 1.5, phase: Math.random() * Math.PI * 2 });
         }
       });
 
@@ -54,7 +54,7 @@ export default function InnovationDiagram() {
         const to = nodes.filter(n => n.layer === li + 1);
         for (const a of from) {
           for (const b of to) {
-            edges.push({ a, b, opacity: 0.03 + Math.random() * 0.04 });
+            edges.push({ a, b, opacity: 0.08 + Math.random() * 0.06 });
           }
         }
       }
@@ -163,7 +163,7 @@ export default function InnovationDiagram() {
 
         // Outer glow
         const glow = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, r * 5);
-        glow.addColorStop(0, `rgba(255,255,255,${0.06 * breathe})`);
+        glow.addColorStop(0, `rgba(255,255,255,${0.1 * breathe})`);
         glow.addColorStop(0.5, "rgba(255,255,255,0.01)");
         glow.addColorStop(1, "rgba(255,255,255,0)");
         ctx.beginPath();
@@ -174,7 +174,7 @@ export default function InnovationDiagram() {
         // Core
         ctx.beginPath();
         ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255,255,255,${0.35 + 0.15 * breathe})`;
+        ctx.fillStyle = `rgba(255,255,255,${0.5 + 0.2 * breathe})`;
         ctx.fill();
       }
 

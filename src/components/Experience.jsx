@@ -1,3 +1,5 @@
+import NeuralNetIcon from "./NeuralNetIcon.jsx";
+
 const EXPERIENCES = [
   {
     role: "Software Development Intern",
@@ -36,7 +38,7 @@ const EXPERIENCES = [
 export default function Experience() {
   return (
     <section id="experience" className="experience-section reveal">
-      <h2 className="section-title">Experience</h2>
+      <h2 className="section-title"><NeuralNetIcon /> Experience</h2>
       <div className="exp-list">
         {EXPERIENCES.map((exp, i) => (
           <div key={i} className="exp-item">

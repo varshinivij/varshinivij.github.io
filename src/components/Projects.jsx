@@ -1,3 +1,5 @@
+import NeuralNetIcon from "./NeuralNetIcon.jsx";
+
 const PROJECTS = [
   {
     title: "SOVA — Caltech HackTech 26 Winner",
@@ -22,7 +24,7 @@ const PROJECTS = [
 export default function Projects() {
   return (
     <section id="projects" className="projects-section reveal">
-      <h2 className="section-title">Projects</h2>
+      <h2 className="section-title"><NeuralNetIcon /> Projects</h2>
       <div className="proj-list">
         {PROJECTS.map((proj, i) => (
           <div key={i} className="proj-item">
