@@ -1,128 +1,202 @@
-// 3–4–4–3 neural network:
-// - vertical spacing uses a fixed step around center (so 3 < 4 height)
-// - forward light: red (L0) → green (L1) → blue (L2) → blue (L3 pulse)
-// - backward light: orange (L3) → purple (L2) → pink (L1)
-// - white spark travels L→R then R→L along the columns
+import { useEffect, useRef } from "react";
 
+// Fully animated canvas neural network — white/gray on black,
+// with traveling pulses, glowing nodes, and flowing particle trails.
 export default function InnovationDiagram() {
-  // column x positions
-  const cols = [
-    { x: 40,  count: 3 },   // L0
-    { x: 130, count: 4 },   // L1
-    { x: 220, count: 4 },   // L2
-    { x: 310, count: 3 },   // L3
-  ];
+  const canvasRef = useRef(null);
 
-  // fixed-step placement around a shared vertical center
-  const centerY = 160;
-  const stepY = 45; // distance between neighbors
-  const yPositions = (count) => {
-    if (count === 1) return [centerY];
-    const start = centerY - ((count - 1) / 2) * stepY;
-    return Array.from({ length: count }, (_, i) => start + i * stepY);
-  };
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    let raf;
+    let w, h;
 
-  // nodes per column
-  const nodes = cols.map((c, ci) =>
-    yPositions(c.count).map((y) => ({ x: c.x, y, col: ci }))
-  );
+    // Network config — 5 layers, more nodes for density
+    const layerCounts = [4, 6, 8, 6, 4];
+    const nodes = [];
+    const edges = [];
+    const pulses = [];
+    const particles = [];
 
-  // forward edge groups (0->1, 1->2, 2->3)
-  const forwardEdges = [];
-  for (let c = 0; c < nodes.length - 1; c++) {
-    const group = [];
-    for (const a of nodes[c]) for (const b of nodes[c + 1]) group.push([a.x, a.y, b.x, b.y]);
-    forwardEdges.push({ colPair: c, lines: group });
-  }
+    function resize() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      w = rect.width;
+      h = rect.height;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildNetwork();
+    }
+
+    function buildNetwork() {
+      nodes.length = 0;
+      edges.length = 0;
+
+      const marginX = w * 0.12;
+      const marginY = h * 0.15;
+      const layerSpacing = (w - marginX * 2) / (layerCounts.length - 1);
+
+      layerCounts.forEach((count, li) => {
+        const x = marginX + li * layerSpacing;
+        const totalH = h - marginY * 2;
+        const step = totalH / (count + 1);
+        for (let ni = 0; ni < count; ni++) {
+          const y = marginY + step * (ni + 1);
+          nodes.push({ x, y, layer: li, r: 3 + Math.random() * 1.5, phase: Math.random() * Math.PI * 2 });
+        }
+      });
+
+      // Connect adjacent layers
+      for (let li = 0; li < layerCounts.length - 1; li++) {
+        const from = nodes.filter(n => n.layer === li);
+        const to = nodes.filter(n => n.layer === li + 1);
+        for (const a of from) {
+          for (const b of to) {
+            edges.push({ a, b, opacity: 0.06 + Math.random() * 0.08 });
+          }
+        }
+      }
+    }
+
+    function spawnPulse() {
+      if (edges.length === 0) return;
+      const edge = edges[Math.floor(Math.random() * edges.length)];
+      const speed = 0.004 + Math.random() * 0.006;
+      const brightness = 0.5 + Math.random() * 0.5;
+      pulses.push({ edge, t: 0, speed, brightness, trail: [] });
+    }
+
+    function spawnParticle(x, y) {
+      particles.push({
+        x, y,
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: (Math.random() - 0.5) * 0.3,
+        life: 1,
+        decay: 0.008 + Math.random() * 0.012,
+        r: 1 + Math.random() * 1.5,
+      });
+    }
+
+    let time = 0;
+
+    function draw() {
+      time += 0.016;
+      ctx.clearRect(0, 0, w, h);
+
+      // Draw edges
+      for (const e of edges) {
+        const flicker = 0.7 + 0.3 * Math.sin(time * 1.5 + e.a.x * 0.01);
+        ctx.beginPath();
+        ctx.moveTo(e.a.x, e.a.y);
+        ctx.lineTo(e.b.x, e.b.y);
+        ctx.strokeStyle = `rgba(255,255,255,${e.opacity * flicker})`;
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+      }
+
+      // Spawn pulses
+      if (Math.random() < 0.08) spawnPulse();
+
+      // Update + draw pulses
+      for (let i = pulses.length - 1; i >= 0; i--) {
+        const p = pulses[i];
+        p.t += p.speed;
+
+        const { a, b } = p.edge;
+        const x = a.x + (b.x - a.x) * p.t;
+        const y = a.y + (b.y - a.y) * p.t;
+
+        // Trail
+        p.trail.push({ x, y, opacity: p.brightness });
+        if (p.trail.length > 12) p.trail.shift();
+
+        // Draw trail
+        for (let j = 0; j < p.trail.length; j++) {
+          const tp = p.trail[j];
+          const alpha = (j / p.trail.length) * tp.opacity * 0.6;
+          ctx.beginPath();
+          ctx.arc(tp.x, tp.y, 1.5, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+          ctx.fill();
+        }
+
+        // Pulse head glow
+        const glowR = 8 + p.brightness * 6;
+        const gradient = ctx.createRadialGradient(x, y, 0, x, y, glowR);
+        gradient.addColorStop(0, `rgba(255,255,255,${p.brightness * 0.7})`);
+        gradient.addColorStop(0.5, `rgba(255,255,255,${p.brightness * 0.15})`);
+        gradient.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.beginPath();
+        ctx.arc(x, y, glowR, 0, Math.PI * 2);
+        ctx.fillStyle = gradient;
+        ctx.fill();
+
+        // Spawn particles at pulse head
+        if (Math.random() < 0.3) spawnParticle(x, y);
+
+        if (p.t >= 1) {
+          // Burst particles at destination node
+          for (let k = 0; k < 4; k++) spawnParticle(b.x, b.y);
+          pulses.splice(i, 1);
+        }
+      }
+
+      // Update + draw particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= p.decay;
+        if (p.life <= 0) { particles.splice(i, 1); continue; }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,255,255,${p.life * 0.4})`;
+        ctx.fill();
+      }
+
+      // Draw nodes
+      for (const n of nodes) {
+        const breathe = 1 + 0.2 * Math.sin(time * 2 + n.phase);
+        const r = n.r * breathe;
+
+        // Outer glow
+        const glow = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, r * 5);
+        glow.addColorStop(0, `rgba(255,255,255,${0.12 * breathe})`);
+        glow.addColorStop(0.5, "rgba(255,255,255,0.02)");
+        glow.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, r * 5, 0, Math.PI * 2);
+        ctx.fillStyle = glow;
+        ctx.fill();
+
+        // Core
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,255,255,${0.6 + 0.3 * breathe})`;
+        ctx.fill();
+      }
+
+      raf = requestAnimationFrame(draw);
+    }
+
+    resize();
+    window.addEventListener("resize", resize);
+    raf = requestAnimationFrame(draw);
+
+    return () => {
+      window.removeEventListener("resize", resize);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
 
   return (
-    <svg className="nn-glyph" viewBox="0 0 350 320" role="img" aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id="nnGlow" cx="52%" cy="50%">
-          <stop offset="0%" stopColor="var(--f2)" stopOpacity="0.20" />
-          <stop offset="70%" stopColor="var(--f2)" stopOpacity="0.06" />
-          <stop offset="100%" stopColor="var(--f2)" stopOpacity="0" />
-        </radialGradient>
-        <filter id="soft"><feGaussianBlur in="SourceGraphic" stdDeviation="2" /></filter>
-      </defs>
-
-      {/* ambient glow */}
-      <ellipse cx="175" cy={centerY} rx="165" ry="125" fill="url(#nnGlow)" />
-
-      {/* base dim edges */}
-      <g filter="url(#soft)" stroke="#1f1f1f" strokeWidth="1.2" strokeLinecap="round" opacity="0.35">
-        {forwardEdges.flatMap(g => g.lines).map(([x1,y1,x2,y2], i) => (
-          <line key={`base-${i}`} x1={x1} y1={y1} x2={x2} y2={y2}/>
-        ))}
-      </g>
-
-      {/* forward color edges (RGB + output pulse) */}
-      {forwardEdges.map((g, i) => (
-        <g key={`f-${i}`} className={`nn-edges F${i}`} style={{ color: `var(--f${i})` }} filter="url(#soft)">
-          {g.lines.map(([x1,y1,x2,y2], j) => (
-            <line key={`fe-${i}-${j}`} x1={x1} y1={y1} x2={x2} y2={y2}/>
-          ))}
-        </g>
-      ))}
-      {/* output extra pulse for readability */}
-      <g className="nn-edges F3" style={{ color: 'var(--f3)' }} filter="url(#soft)">
-        {nodes[3].map((b, j) => {
-          const a = nodes[2][j % nodes[2].length];
-          return <line key={`fo-${j}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y}/>;
-        })}
-      </g>
-
-      {/* backprop edges (orange → purple → pink) */}
-      <g className="nn-edges B3" style={{ color: 'var(--b0)' }} filter="url(#soft)">
-        {forwardEdges[2].lines.map(([x1,y1,x2,y2], j) => <line key={`b3-${j}`} x1={x1} y1={y1} x2={x2} y2={y2}/>)}
-      </g>
-      <g className="nn-edges B2" style={{ color: 'var(--b1)' }} filter="url(#soft)">
-        {forwardEdges[1].lines.map(([x1,y1,x2,y2], j) => <line key={`b2-${j}`} x1={x1} y1={y1} x2={x2} y2={y2}/>)}
-      </g>
-      <g className="nn-edges B1" style={{ color: 'var(--b2)' }} filter="url(#soft)">
-        {forwardEdges[0].lines.map(([x1,y1,x2,y2], j) => <line key={`b1-${j}`} x1={x1} y1={y1} x2={x2} y2={y2}/>)}
-      </g>
-
-      {/* base nodes */}
-      {nodes.flat().map((n, i) => (
-        <circle key={`base-node-${i}`} className="nn-base" cx={n.x} cy={n.y} r="6" />
-      ))}
-
-      {/* forward node pulse (RGB) */}
-      {nodes.map((col, ci) =>
-        col.map((n, j) => (
-          <g key={`nf-${ci}-${j}`} className={`nn-nodeF L${ci}`} style={{ color: `var(--f${ci})` }}>
-            <circle className="nn-core" cx={n.x} cy={n.y} r="6" />
-            <circle className="nn-halo" cx={n.x} cy={n.y} r="12" />
-          </g>
-        ))
-      )}
-
-      {/* backprop node pulse (orange→purple→pink) for L3/L2/L1 */}
-      {nodes.map((col, ci) =>
-        ci > 0
-          ? col.map((n, j) => (
-              <g key={`nb-${ci}-${j}`} className={`nn-nodeB L${ci}`}>
-                <circle className="nn-core" cx={n.x} cy={n.y} r="6" />
-                <circle className="nn-halo" cx={n.x} cy={n.y} r="12" />
-              </g>
-            ))
-          : null
-      )}
-
-      {/* spark path across column centers and back (follows the timing loop) */}
-      <path
-        id="sparkPath"
-        d={`M ${cols[0].x} ${centerY} 
-           L ${cols[1].x} ${centerY} 
-           L ${cols[2].x} ${centerY} 
-           L ${cols[3].x} ${centerY} 
-           L ${cols[2].x} ${centerY} 
-           L ${cols[1].x} ${centerY} 
-           L ${cols[0].x} ${centerY}`}
-        fill="none"
-        stroke="none"
-      />
-    </svg>
+    <canvas
+      ref={canvasRef}
+      className="nn-canvas"
+      aria-hidden="true"
+      style={{ width: "100%", height: "100%", display: "block" }}
+    />
   );
 }

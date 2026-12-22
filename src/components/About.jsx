@@ -1,27 +1,40 @@
 import InnovationDiagram from "./InnovationDiagram.jsx";
 
-export default function About(){
+export default function About() {
   return (
-    <section id="about" className="about-section">
-      <div className="about-wrap">
-        <div className="about-copy">
-          <h1>Varshini Vijay</h1>
-          <div className="about-divider" aria-hidden="true"></div>
-          <p>
-            In pursuit of innovation — driving inclusive solutions that enhance, rectify or reinvent existing systems.
-            Building a strong technical skillset with a deep understanding of the mathematical principles that underpin them.
-            Small steps, repeated, create change.
-          </p>
-        </div>
-
-        <div className="about-visual" aria-hidden="true">
-          <InnovationDiagram />
-        </div>
+    <section className="hero-section" id="about">
+      <div className="hero-bg" aria-hidden="true">
+        <InnovationDiagram />
       </div>
-
-      {/* divider before Projects section */}
-      <div className="about-projects-divider" aria-hidden="true">
-        <div className="line"></div>
+      <div className="hero-content">
+        <h1 className="hero-greeting fade-in">
+          Hi, I'm <em>Varshini.</em>
+        </h1>
+        <p className="hero-intro fade-in fade-in-d1">
+          CS @ UC Irvine — building at the intersection of AI, systems, and biomedical research.
+        </p>
+        <ul className="hero-highlights fade-in fade-in-d2">
+          <li>
+            <strong>$60K+</strong>
+            <span>Technical competition wins</span>
+          </li>
+          <li>
+            <strong>300+</strong>
+            <span>Members led as President, UCI Robotics</span>
+          </li>
+          <li>
+            <strong>4</strong>
+            <span>AI research publications</span>
+          </li>
+          <li>
+            <strong>US Patent</strong>
+            <span>US 20240416212 A1</span>
+          </li>
+        </ul>
+        <div className="hero-links fade-in fade-in-d3">
+          <a href="https://github.com/varshinivij" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/varshinivij" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </div>
       </div>
     </section>
   );
