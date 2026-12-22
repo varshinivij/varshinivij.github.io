@@ -10,7 +10,7 @@ const EXPERIENCES = [
     tags: "AWS · Lambda · SQS · Fargate · Bedrock · S3 · Athena",
   },
   {
-    role: "AI & Machine Learning Intern",
+    role: "AI/ML Intern",
     company: "AVEVA",
     url: "https://www.aveva.com/",
     date: "Jun — Sep 2026",
