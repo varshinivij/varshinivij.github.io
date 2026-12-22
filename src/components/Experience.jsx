@@ -4,7 +4,7 @@ const EXPERIENCES = [
     company: "Amazon Web Services (AWS)",
     url: "https://aws.amazon.com/",
     date: "Sep — Dec 2026",
-    desc: "Built an automated AI security scanner for SDK dependencies using Lambda, SQS, Fargate, and Bedrock.",
+    desc: "Architected an automated AI security scanner for SDK dependencies using Lambda, SQS, Fargate, and Bedrock.",
     tags: "AWS · Lambda · SQS · Fargate · Bedrock · S3 · Athena",
   },
   {
@@ -12,7 +12,7 @@ const EXPERIENCES = [
     company: "AVEVA",
     url: "https://www.aveva.com/",
     date: "Jun — Sep 2026",
-    desc: "Designed an AI service to convert customer requirements into production-ready widgets with a multi-agent workflow.",
+    desc: "Designed a multi-agent service to convert customer requirements into production-ready widgets.",
     tags: "C# · .NET · Angular · Playwright · LangChain",
   },
   {
@@ -20,7 +20,7 @@ const EXPERIENCES = [
     company: "Qiu Labs at Stanford Medicine",
     url: "https://med.stanford.edu/",
     date: "Mar 2026 —",
-    desc: "Launched PantheonClaw, a multi-platform message interface to research agents with async communication.",
+    desc: "Contributed to PantheonClaw, a multi-platform message interface to research agents with async communication.",
     tags: "Python · Threading · Event Loops · Async",
   },
   {

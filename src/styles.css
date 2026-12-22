@@ -355,6 +355,12 @@ section {
   letter-spacing: 0.02em;
 }
 
+/* ===== Publications & Patent ===== */
+.publications-section {
+  padding-top: 5rem;
+  padding-bottom: 4rem;
+}
+
 /* ===== Education ===== */
 .education-section {
   padding-top: 5rem;
