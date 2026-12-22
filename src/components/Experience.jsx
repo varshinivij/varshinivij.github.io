@@ -6,7 +6,7 @@ const EXPERIENCES = [
     company: "Amazon Web Services (AWS)",
     url: "https://aws.amazon.com/",
     date: "Sep — Dec 2026",
-    desc: "Architected an automated AI security scanner for SDK dependencies using Lambda, SQS, Fargate, and Bedrock.",
+    desc: "Architected an automated AI security scanner.",
     tags: "AWS · Lambda · SQS · Fargate · Bedrock · S3 · Athena",
   },
   {
