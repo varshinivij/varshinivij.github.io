@@ -12,7 +12,7 @@ const EXPERIENCES = [
     company: "Qiu Labs @ Stanford Medicine",
     url: "https://med.stanford.edu/",
     date: "Jan 2026 —",
-    desc: "Built PantheonClaw, a research platform across 7+ messaging channels. Scaled to 1000+ specialized research agents.",
+    desc: "Building a multi-channel research platform with specialized AI agents for biomedical workflows.",
     tags: "Python · LangChain · Multi-threading · Daemon Processes",
   },
   {
@@ -20,7 +20,7 @@ const EXPERIENCES = [
     company: "OpenTechBio",
     url: "https://github.com/OpenTechBio",
     date: "Jun — Sep 2025",
-    desc: "Developed CLI platform with AI agents for bioinformatics workflows. 20% accuracy increase with RAG.",
+    desc: "Developed a CLI platform with AI agents that generate and iterate on bioinformatics code in sandboxed containers.",
     tags: "Python · Docker · Singularity · BeautifulSoup · RAG",
   },
   {
@@ -28,7 +28,7 @@ const EXPERIENCES = [
     company: "Altios Inc.",
     url: "https://www.altios.com/",
     date: "Nov 2024 — Dec 2025",
-    desc: "Built internal search engine indexing 15K+ docs with 22ms query latency. Designed REST APIs serving 10+ clients.",
+    desc: "Built REST APIs, real-time data dashboards via webhooks, and an internal search engine over company documents.",
     tags: "JavaScript · REST APIs · Webhooks · Inverted Index",
   },
   {
@@ -36,7 +36,7 @@ const EXPERIENCES = [
     company: "Zotbotics",
     url: "https://zotbotics-uci.github.io/",
     date: "Sep 2023 —",
-    desc: "Scaled club from 20 to 200+ members. Enabling autonomous navigation of spider droids with LiDAR and RL.",
+    desc: "Leading autonomous navigation of spider droids using LiDAR and reinforcement learning on NVIDIA Jetson Nano.",
     tags: "NVIDIA Jetson · LiDAR · PPO · DQN · C++",
   },
 ];

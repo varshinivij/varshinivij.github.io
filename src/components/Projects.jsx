@@ -2,13 +2,13 @@ const PROJECTS = [
   {
     title: "SOVA — Caltech HackTech 26 Winner",
     href: null,
-    desc: "24/7 vitals monitoring system with multi-agent LangChain AI orchestration and anomaly detection.",
+    desc: "Real-time vitals monitoring system with multi-agent AI orchestration and anomaly detection.",
     tags: "Python · PyTorch · LangChain · scikit-learn · Twilio",
   },
   {
     title: "PCOSitive AI Assistant",
     href: "https://pcos-positive-app.vercel.app/",
-    desc: "$15K+ in funding. AI-powered health assistant using SVD++ recommendation and fine-tuned BERT sentiment analysis.",
+    desc: "AI-powered health assistant with collaborative filtering recommendations and sentiment analysis.",
     tags: "React · Flask · PyTorch · BERT · SVD++",
   },
   {
@@ -20,13 +20,13 @@ const PROJECTS = [
   {
     title: "Emergency Communication HUD System",
     href: null,
-    desc: "Two-way communication heads-up display for firefighters, validated by 50+ firefighters. GPS + thermal imaging.",
+    desc: "Two-way communication heads-up display for firefighters with GPS coordination and thermal imaging.",
     tags: "C/C++ · Python · OpenCV · GPS · Google Maps API",
   },
   {
     title: "Communication System for Deaf Athletes",
     href: "https://patents.google.com/patent/US20240416212A1/en?oq=US+20240416212+A1",
-    desc: "Won $10K Lemelson MIT grant for a real-time communication system for deaf basketball athletes.",
+    desc: "Patented real-time communication system designed for deaf basketball athletes.",
     tags: "IoT · Embedded Systems",
   },
 ];
