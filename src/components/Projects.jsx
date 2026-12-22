@@ -12,22 +12,10 @@ const PROJECTS = [
     tags: "React · Flask · PyTorch · BERT · SVD++",
   },
   {
-    title: "VarLinux (icssh)",
-    href: null,
-    desc: "Linux-based interactive shell with process execution, signal handling, piping, and I/O redirection.",
-    tags: "C · Linux · fork · exec · pipes",
-  },
-  {
     title: "Emergency Communication HUD System",
     href: null,
     desc: "Two-way communication heads-up display for firefighters with GPS coordination and thermal imaging.",
     tags: "C/C++ · Python · OpenCV · GPS · Google Maps API",
-  },
-  {
-    title: "Communication System for Deaf Athletes",
-    href: "https://patents.google.com/patent/US20240416212A1/en?oq=US+20240416212+A1",
-    desc: "Patented real-time communication system designed for deaf basketball athletes.",
-    tags: "IoT · Embedded Systems",
   },
 ];
 
