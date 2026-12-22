@@ -7,12 +7,20 @@ export default function Publications() {
         <h2 className="section-title"><NeuralNetIcon /> Publications</h2>
         <div className="proj-list">
           <div className="proj-item">
-            <h3 className="proj-title">CARIBOU: Context-Aware Retrieval for Iterative Bioinformatics Optimization and Understanding</h3>
-            <p className="proj-desc">bioRxiv 2026.02.26.707870</p>
+            <h3 className="proj-title">
+              <a href="https://www.biorxiv.org/content/10.64898/2026.05.25.727730v1" target="_blank" rel="noopener noreferrer">
+                CARIBOU: Computational AI Research Interface for Bioinformatics, Omics, and Unifying Agents<span className="arrow"> ↗</span>
+              </a>
+            </h3>
+            <p className="proj-desc">bioRxiv</p>
           </div>
           <div className="proj-item">
-            <h3 className="proj-title">PantheonOS: A Distributed Operating System for Autonomous Multi-Robot Coordination</h3>
-            <p className="proj-desc">AI/Robotics Research</p>
+            <h3 className="proj-title">
+              <a href="https://www.biorxiv.org/content/10.64898/2026.02.26.707870v1" target="_blank" rel="noopener noreferrer">
+                PantheonOS: An Evolvable Multi-Agent Framework for Automatic Genomics Discovery<span className="arrow"> ↗</span>
+              </a>
+            </h3>
+            <p className="proj-desc">bioRxiv 2026.02.26.707870</p>
           </div>
         </div>
       </section>
